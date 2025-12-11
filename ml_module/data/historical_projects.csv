@@ -1,0 +1,11 @@
+project_id,year,budget,field,region,duration_months,team_experience,previous_grants,outcome,ml_score
+P001,2019,80000,IT,EU,12,4,1,1,0.78
+P002,2018,45000,Health,ASIA,9,3,0,0,0.32
+P003,2020,150000,Energy,EU,24,8,3,1,0.89
+P004,2021,60000,Education,AFRICA,10,2,0,0,0.40
+P005,2017,200000,Research,NA,30,10,4,1,0.93
+P006,2022,90000,IT,EU,14,5,1,1,0.81
+P007,2016,30000,Social,SA,8,1,0,0,0.27
+P008,2020,110000,Health,EU,18,6,2,1,0.84
+P009,2019,70000,Environment,EU,12,3,1,1,0.73
+P010,2021,50000,Education,ASIA,9,2,0,0,0.38

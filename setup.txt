@@ -1,0 +1,10 @@
+cd "C:\Users\danii\Desktop\ТБЧ\Lab 3"
+npx hardhat node
+cd "C:\Users\danii\Desktop\ТБЧ\Lab 3"
+npx hardhat run scripts/deploy.js --network localhost
+cd "C:\Users\danii\Desktop\ТБЧ\Lab 3"
+python -m uvicorn ml_module.api.app:app --reload --host 0.0.0.0 --port 8000
+cd "C:\Users\danii\Desktop\ТБЧ\Lab 3\backend"
+npm start
+cd "C:\Users\danii\Desktop\ТБЧ\Lab 3\frontend\frontend"
+npm run dev

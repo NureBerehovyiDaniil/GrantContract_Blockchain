@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "Lab3 Grant dApp",
+    "_postman_id": "e5a4a4bc-0000-0000-0000-lab3grantdapp",
+    "description": "Колекція для тестування backend API: подача заявки, ML-оцінка, голосування.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1) Submit Application",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "name": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"metadataHash\": \"ipfs://lab3-test-1\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/applications/submit",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "applications",
+            "submit"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2) Set ML Score (ML + blockchain)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "name": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"applicationId\": 1,\n  \"features\": {\n    \"budget\": 100000,\n    \"team_experience\": 5,\n    \"duration_months\": 12,\n    \"previous_grants\": 2,\n    \"field_score\": 0.8,\n    \"region_risk\": 0.2\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/applications/ml-score",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "applications",
+            "ml-score"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3) Vote Application (approve)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "name": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"applicationId\": 1,\n  \"decision\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/applications/vote",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "applications",
+            "vote"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4) Get Application by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/applications/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "applications",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5) Get All Applications",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/applications",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "applications"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "protocolProfileBehavior": {}
+}

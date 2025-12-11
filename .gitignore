@@ -1,0 +1,14 @@
+/backend/node_modules
+/.idea
+/artifacts
+/node_modules
+/types
+/ml_module/src/__pycache__
+ml_module/src/__init__.py
+/ml_module/api/__pycache__
+/ml_module/__pycache__
+ml_module/api/__init__.py
+ml_module/__init__.py
+/cache
+frontend/frontend/public/vite.svg
+frontend/frontend/src/assets/react.svg
