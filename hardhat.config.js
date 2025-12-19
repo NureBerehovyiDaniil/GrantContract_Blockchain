@@ -1,20 +1,41 @@
-// hardhat.config.js — ESM, Hardhat 3
+// hardhat.config.js — Hardhat 3 (ESM)
 import { defineConfig } from "hardhat/config";
-import hardhatToolboxMochaEthers from "@nomicfoundation/hardhat-toolbox-mocha-ethers";
+
+import hardhatMocha from "@nomicfoundation/hardhat-mocha";
+import hardhatEthers from "@nomicfoundation/hardhat-ethers";
+import hardhatEthersChaiMatchers from "@nomicfoundation/hardhat-ethers-chai-matchers";
 
 export default defineConfig({
-  plugins: [hardhatToolboxMochaEthers],
+  plugins: [hardhatMocha, hardhatEthers, hardhatEthersChaiMatchers],
 
   solidity: {
     version: "0.8.20",
   },
 
-  // ⚠️ НІЯКОГО `hardhat` тут
+  // (опційно, але корисно явно)
+  paths: {
+    sources: "./contracts",
+    tests: "./test",
+    cache: "./cache",
+    artifacts: "./artifacts",
+  },
+
   networks: {
-    // Це HTTP-мережа для підключення до `npx hardhat node`
+    // локальна in-memory мережа для тестів
+    hardhat: {
+      type: "edr-simulated",
+    },
+
+    // якщо хочеш інколи запускати скрипти через `--network localhost`
     localhost: {
       type: "http",
       url: "http://127.0.0.1:8545",
+    },
+  },
+
+  test: {
+    mocha: {
+      timeout: 60_000,
     },
   },
 });
