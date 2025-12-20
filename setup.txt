@@ -1,11 +1,11 @@
-cd "\Lab 3"
+cd "\GrantContract_Blockchain"
 npx hardhat node
-cd "GrantContract_Blockchain"
+cd "\GrantContract_Blockchain"
 npx hardhat run scripts/deploy.js --network localhost
 fILL .env FILE WITH A GrantContract hash
-cd "GrantContract_Blockchain"
+cd "\GrantContract_Blockchain"
 python -m uvicorn ml_module.api.app:app --reload --host 0.0.0.0 --port 8000
-cd "GrantContract_Blockchain\backend"
+cd .\backend\
 npm start
-cd "GrantContract_Blockchain\frontend\frontend"
+cd .\frontend\frontend
 npm run dev
