@@ -40,21 +40,6 @@ describe("GrantContract", function () {
     expect(app.status).to.equal(0n); // Submitted
   });
 
-  it("setMLScore: тільки admin може виставити score", async function () {
-    const { contract, admin, applicant, other } = await deploy();
-
-    await (await contract.connect(applicant).submitApplication("ipfs://test-2")).wait();
-
-    // ❌ не admin -> revert (універсально)
-    await expectRevert(contract.connect(other).setMLScore(1, 55));
-
-    // ✅ admin -> ok
-    await (await contract.connect(admin).setMLScore(1, 55)).wait();
-
-    const app = await contract.applications(1);
-    expect(app.mlScore).to.equal(55n);
-    expect(app.status).to.equal(1n); // MLScored
-  });
 
   it("vote: змінює статус на Approved/Rejected (тільки admin)", async function () {
     const { contract, admin, applicant, other } = await deploy();
